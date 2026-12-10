@@ -1,39 +1,25 @@
-export default function Logo({ className = '', light = false }) {
-  const color = light ? 'text-white' : 'text-olive-deep'
+import { site } from '../data/content'
 
+export default function Logo() {
   return (
     <a
       href="#inicio"
-      className={`inline-flex flex-col items-center leading-none ${color} ${className}`}
-      aria-label="La Clementina — inicio"
+      aria-label={`${site.name}, inicio`}
+      className="inline-flex items-center gap-2.5 font-display text-[28px] font-medium leading-none"
     >
       <svg
-        viewBox="0 0 80 26"
-        className="-mb-0.5 ml-[12%] h-3.5 w-10 self-center md:h-4 md:w-11"
-        fill="none"
         aria-hidden="true"
+        width="22"
+        height="26"
+        viewBox="0 0 22 26"
+        fill="none"
+        stroke="#6b7c60"
+        strokeWidth="1.4"
+        strokeLinecap="round"
       >
-        <path
-          d="M12 24 V14.5 L40 3 L68 14.5 V24"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-        />
-        <path
-          d="M56 9.5 V4.5 H63"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-        />
+        <path d="M11 25V3M11 9C6 9 3 6 3 2c5 0 8 3 8 7zM11 15c5 0 8-3 8-7-5 0-8 3-8 7zM11 21c-5 0-8-3-8-7 5 0 8 3 8 7z" />
       </svg>
-      <span className="font-script text-[1.65rem] leading-[0.9] md:text-[1.85rem]">
-        La Clementina
-      </span>
-      <span className="mt-1.5 font-sans text-[0.55rem] font-normal tracking-[0.3em] uppercase opacity-70">
-        Casa de Campo
-      </span>
+      <span>la clementina</span>
     </a>
   )
 }

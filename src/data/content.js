@@ -1,236 +1,145 @@
-import heroImg from '../assets/hero.jpg'
-import casaImg from '../assets/casa.jpg'
-import g1 from '../assets/g1.jpg'
-import g2 from '../assets/g2.jpg'
-import g3 from '../assets/g3.jpg'
-import g4 from '../assets/g4.jpg'
-import g5 from '../assets/g5.jpg'
-import g6 from '../assets/g6.jpg'
+// Facts come only from the original site (dolocalderon.github.io/campo).
+// Do not add capacity, prices or services that the owners have not confirmed.
+import atardecer from '../assets/photos/atardecer.webp'
+import frente from '../assets/photos/frente.webp'
+import pileta from '../assets/photos/pileta.webp'
+import salon from '../assets/photos/salon.webp'
+import panoramica from '../assets/photos/panoramica.webp'
+import cocina from '../assets/photos/cocina.webp'
+import parrilla from '../assets/photos/parrilla.webp'
+import casa from '../assets/photos/casa.webp'
+import banio from '../assets/photos/banio.webp'
 
 export const site = {
   name: 'La Clementina',
-  tagline: 'Casa de Campo',
-  description:
-    'Casa de campo para casamientos, eventos sociales y encuentros corporativos. Seis hectáreas de parque, arboleda y cielo abierto.',
-  location: 'Open Door, Buenos Aires',
-  address: 'Camino de los Álamos km 4, Open Door, Buenos Aires',
-  addressNote: 'a 60 km de CABA',
-  phone: '+54 9 11 2233-4455',
-  phoneHref: '5491122334455',
-  email: 'hola@laclementina.com.ar',
-  visits: 'Con cita previa, de martes a sábado',
-  googleReviewsUrl: 'https://www.google.com/maps',
-  social: {
-    instagram: 'https://instagram.com',
-    handle: '@laclementina.campo',
-  },
+  tagline: 'Casa de campo · Mar del Plata',
+  address: 'Calle 475 esquina Av. Antártida',
+  city: 'Mar del Plata, Argentina · CP 7600',
+  mapsHref:
+    'https://www.google.com/maps/search/?api=1&query=Calle+475+y+Av.+Ant%C3%A1rtida%2C+Mar+del+Plata',
+  phone: '2235-267138',
+  whatsapp: '5492235267138',
+  email: 'laclementina.casadecampo@gmail.com',
+  instagram: 'https://www.instagram.com/clementina_casadecampo/',
+  facebook: 'https://www.facebook.com/profile.php?id=100090526024433',
 }
 
 export const navLinks = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: 'Nosotros', href: '#nosotros' },
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Reseñas', href: '#resenas' },
+  { label: 'El lugar', href: '#lugar' },
+  { label: 'Espacios', href: '#espacios' },
+  { label: 'Momentos', href: '#momentos' },
   { label: 'Galería', href: '#galeria' },
-  { label: 'Contacto', href: '#contacto' },
+  { label: 'Cómo llegar', href: '#ubicacion' },
 ]
 
 export const hero = {
-  brand: 'La Clementina',
-  eyebrow: 'Open Door · Buenos Aires',
-  title: 'El lugar ideal para celebrar momentos inolvidables',
+  image: atardecer,
+  alt: 'Atardecer sobre el parque de La Clementina, con agapantos en primer plano',
   description:
-    'Casamientos, quinceaños y encuentros corporativos entre olivos, arboleda centenaria y cielo despejado.',
-  primaryCta: 'Consultar disponibilidad',
-  secondaryCta: 'Ver galería',
-  image: heroImg,
-  imageAlt:
-    'Mesas largas servidas bajo un árbol centenario al atardecer en La Clementina',
-  // Set to a video URL/import when available; hero will prefer video over image.
-  video: null,
+    'Parque, pileta, parrilla y una casa luminosa en un predio de 12.000 m² para celebrar y encontrarse.',
 }
+
+export const marquee = ['Celebraciones', 'Pileta', 'Asado', 'Familia', 'Amigos', 'Naturaleza', 'Encuentros']
 
 export const about = {
-  eyebrow: 'Nosotros',
-  title: 'Una casa de campo con historia, lista para celebrar',
-  body: 'La Clementina es una casa de campo con historia. Nació como casco de estancia en 1928 y, a lo largo de los años, se fue cuidando con el mismo criterio: respetar el parque, sostener la casa y recibir cada celebración con calma. Hoy conserva la arboleda original, los olivos y ese aire sereno que solo dan los lugares que crecieron con el tiempo —sin prisas, sin perder el carácter de siempre. Abrimos las puertas para casamientos, quinceaños y encuentros corporativos: el salón, el parque, la pileta y los espacios al aire libre se prestan para ceremonias, cócteles y fiestas de noche, en un entorno cuidado y cercano a Buenos Aires. La idea es simple: que puedan celebrar con tranquilidad, rodeados de naturaleza y con la calidez de una casa de campo pensada para que el día se sienta único, memorable y sin artificios.',
-  image: casaImg,
-  imageAlt: 'Fachada de la casa de campo La Clementina rodeada de olivos y jardines',
-}
-
-export const gallery = {
-  eyebrow: 'Galería',
-  title: 'La casa de campo, en grandes planos',
-  subtitle: 'Salón, parque, pileta, ceremonias y noches bajo las luces.',
-  items: [
-    {
-      id: 1,
-      src: g1,
-      alt: 'Ceremonia al aire libre bajo la arboleda',
-      category: 'Ceremonias',
-      title: 'Bajo la arboleda',
-      meta: 'Ceremonia al aire libre',
-      span: 'lg:col-span-2 lg:row-span-2',
-      aspect: 'aspect-[4/3] lg:aspect-auto lg:h-full',
-    },
-    {
-      id: 2,
-      src: casaImg,
-      alt: 'Salón principal de La Clementina',
-      category: 'Salón',
-      title: 'Salón principal',
-      meta: '420 m² · hasta 250 invitados',
-      span: '',
-      aspect: 'aspect-[4/3]',
-    },
-    {
-      id: 3,
-      src: g5,
-      alt: 'Parque y piscina',
-      category: 'Parque',
-      title: 'Parque y pileta',
-      meta: '6 hectáreas',
-      span: '',
-      aspect: 'aspect-[4/3]',
-    },
-    {
-      id: 4,
-      src: g4,
-      alt: 'Fiesta nocturna con guirnaldas',
-      category: 'Noche',
-      title: 'Eventos de noche',
-      meta: 'Hasta las 6 am',
-      span: 'sm:col-span-2 lg:col-span-1',
-      aspect: 'aspect-[16/10] lg:aspect-[4/3]',
-    },
-    {
-      id: 5,
-      src: g2,
-      alt: 'Mesa servida con mantelería de lino',
-      category: 'Salón',
-      title: 'Mesa larga',
-      meta: 'Mantelería y luz natural',
-      span: '',
-      aspect: 'aspect-[4/3]',
-    },
-    {
-      id: 6,
-      src: g6,
-      alt: 'Almuerzo al aire libre en el parque',
-      category: 'Parque',
-      title: 'Almuerzo al aire libre',
-      meta: 'Cóctel y living exterior',
-      span: '',
-      aspect: 'aspect-[4/3]',
-    },
+  image: panoramica,
+  alt: 'Vista elevada del parque, los árboles y la casa',
+  body: 'La Clementina es una casa de campo para celebrar o, simplemente, pasar un lindo día con tu familia, tus amigos, tu pareja o quien quieras. Árboles grandes, pasto para andar descalzo y la tranquilidad que hace falta para desconectar.',
+  facts: [
+    { value: '12.000 m²', label: 'de predio' },
+    { value: '1,40 m', label: 'de parrilla' },
   ],
 }
 
-export const services = {
-  eyebrow: 'Servicios',
-  title: 'Todo lo que necesitás, en un mismo lugar',
-  items: [
-    {
-      id: 'casamientos',
-      title: 'Casamientos',
-      description:
-        'Ceremonia al aire libre, cóctel en el parque y fiesta en el salón hasta las 6 am.',
-      image: g1,
-      span: 'md:col-span-2 md:row-span-2',
-      tone: 'photo',
-    },
-    {
-      id: 'quince',
-      title: 'Cumpleaños de 15',
-      description: 'Recepción, sesión de fotos y baile con el parque como escenario.',
-      image: g4,
-      span: 'md:col-span-1',
-      tone: 'photo',
-    },
-    {
-      id: 'corporativos',
-      title: 'Eventos empresariales',
-      description: 'Jornadas, lanzamientos y fines de año con wifi, proyector y catering.',
-      image: g3,
-      span: 'md:col-span-1',
-      tone: 'photo',
-    },
-    {
-      id: 'parque',
-      title: 'Espacios verdes',
-      description:
-        'Un amplio predio natural para disfrutar de cada momento al aire libre.',
-      span: 'md:col-span-1',
-      tone: 'text',
-      accent: '12.000 m²',
-      accentLabel: 'de parque',
-    },
-    {
-      id: 'salon',
-      title: 'Espacio interior',
-      description:
-        'Ambiente amplio y luminoso, con grandes ventanales, cocina y baño integrados.',
-      span: 'md:col-span-1',
-      tone: 'text',
-      accent: 'Salón',
-      accentLabel: 'con cocina integrada',
-    },
-    {
-      id: 'estacionamiento',
-      title: 'Estacionamiento',
-      description:
-        'Amplio espacio para que invitados y proveedores estacionen cómodamente dentro de la propiedad.',
-      span: 'md:col-span-1',
-      tone: 'text',
-      accent: 'Acceso vehicular',
-      accentLabel: 'dentro del predio',
-    },
-  ],
-}
+export const spaces = [
+  {
+    title: 'El salón de los ventanales',
+    text: 'Amplio y luminoso, para la sobremesa larga y el brindis.',
+    image: salon,
+    alt: 'Salón con luces colgantes y ventanales al parque',
+    className: 'min-h-[420px] md:col-span-4 md:min-h-[560px]',
+  },
+  {
+    title: 'Pileta',
+    text: 'Para los días de calor.',
+    image: pileta,
+    alt: 'Pileta rodeada de parque y árboles',
+    position: '45% 80%',
+    className: 'min-h-[420px] md:col-span-2 md:min-h-[560px]',
+  },
+  {
+    title: 'Parrilla de 1,40 m',
+    text: 'El asado se hace charlando, bajo los árboles.',
+    image: parrilla,
+    alt: 'Parrilla de ladrillo con leña en el parque',
+    position: '65% 60%',
+    className: 'min-h-[400px] md:col-span-2',
+  },
+  {
+    title: 'Cocina integrada',
+    text: 'Madera, piedra y lugar para cocinar entre varios.',
+    image: cocina,
+    alt: 'Cocina con muebles de madera y barra de piedra',
+    className: 'min-h-[400px] md:col-span-2',
+  },
+  {
+    title: 'Baño integrado',
+    text: 'Dentro de la misma casa.',
+    image: banio,
+    alt: 'Baño de la casa',
+    className: 'min-h-[400px] md:col-span-2',
+  },
+]
 
-export const testimonials = {
-  eyebrow: 'Reseñas',
-  title: 'Lo que dicen quienes ya celebraron acá',
-  rating: 5.0,
-  ratingLabel: 'Basado en reseñas de Google',
-  cta: 'Ver todas en Google',
-  items: [
-    {
-      id: 1,
-      author: 'Valentina R.',
-      rating: 5,
-      date: 'hace 2 meses',
-      text: 'Un lugar soñado para nuestro casamiento. El parque es impresionante y cada detalle estuvo cuidado. Los invitados no paran de hablar de La Clementina.',
-    },
-    {
-      id: 2,
-      author: 'Martín G.',
-      rating: 5,
-      date: 'hace 4 meses',
-      text: 'Hicimos el quince de mi hija y fue perfecto. Salón amplio, pileta hermosa y un lugar que se siente exclusivo de verdad.',
-    },
-    {
-      id: 3,
-      author: 'Lucía Fernández',
-      rating: 5,
-      date: 'hace 6 meses',
-      text: 'Organizamos un corporativo de fin de año. Wifi estable, cocina para el catering y estacionamiento de sobra. Volveríamos sin dudarlo.',
-    },
-  ],
-}
+// Ways of using the place, not services the property provides.
+export const moments = [
+  {
+    tab: 'En familia',
+    title: 'Reuniones familiares',
+    text: 'Cumpleaños, aniversarios y esa mesa en la que entran todos.',
+    image: casa,
+    alt: 'La casa de piedra y su jardín',
+  },
+  {
+    tab: 'Con amigos',
+    title: 'Encuentros con amigos',
+    text: 'Asado al mediodía, pileta a la tarde y nadie apurado.',
+    image: parrilla,
+    alt: 'La parrilla en el parque',
+  },
+  {
+    tab: 'Eventos sociales',
+    title: 'Eventos sociales',
+    text: 'Celebraciones con el parque como escenario.',
+    image: salon,
+    alt: 'El salón con sillones de madera',
+  },
+  {
+    tab: 'Empresas',
+    title: 'Eventos corporativos',
+    text: 'Un cambio de aire para pensar y compartir con el equipo.',
+    image: panoramica,
+    alt: 'Panorámica del parque',
+  },
+  {
+    tab: 'Día libre',
+    title: 'Un día de descanso',
+    text: 'Sin motivo especial. A veces alcanza con salir.',
+    image: pileta,
+    alt: 'La pileta entre árboles',
+  },
+]
 
-export const contact = {
-  eyebrow: 'Contacto',
-  title: 'Empecemos a planear',
-  subtitle:
-    'Contanos sobre tu evento y te respondemos con disponibilidad dentro de las 24 horas.',
-  eventTypes: ['Casamiento', 'Cumpleaños de 15', 'Evento corporativo', 'Otro'],
-  successMessage: '¡Gracias! Pronto te contactamos.',
-}
+export const photos = [
+  { src: atardecer, alt: 'Atardecer con agapantos', width: 'md:w-[820px]' },
+  { src: frente, alt: 'El frente de la casa y la fuente', width: 'md:w-[760px]' },
+  { src: pileta, alt: 'La pileta', width: 'md:w-[640px]' },
+  { src: salon, alt: 'El salón', width: 'md:w-[760px]' },
+  { src: panoramica, alt: 'Panorámica del parque', width: 'md:w-[760px]' },
+  { src: cocina, alt: 'La cocina', width: 'md:w-[600px]' },
+  { src: parrilla, alt: 'La parrilla', width: 'md:w-[600px]' },
+  { src: casa, alt: 'La casa de piedra', width: 'md:w-[760px]' },
+  { src: banio, alt: 'El baño', width: 'md:w-[440px]' },
+]
 
-export const homeCta = {
-  title: '¿Tenés una fecha en mente?',
-  description:
-    'Consultá disponibilidad y coordinamos una visita a la casa de campo sin cargo, con mate incluido.',
-  cta: 'Consultar disponibilidad',
-}
+export const locationPhoto = casa

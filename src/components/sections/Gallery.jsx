@@ -1,94 +1,90 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { HiOutlineX } from 'react-icons/hi'
-import { gallery } from '../../data/content'
-import Reveal, { RevealItem, RevealStagger } from '../Reveal'
+import { useRef, useState } from 'react'
+import { photos } from '../../data/content'
+
+const SWIPE_PX = 50
 
 export default function Gallery() {
-  const [active, setActive] = useState(null)
+  // A native <dialog> gives focus trapping and Escape to close for free.
+  const dialog = useRef(null)
+  const touchStart = useRef(null)
+  const [index, setIndex] = useState(0)
+  const photo = photos[index]
 
-  useEffect(() => {
-    if (!active) return
-    const onKey = (e) => e.key === 'Escape' && setActive(null)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [active])
+  const open = (next) => {
+    setIndex(next)
+    dialog.current.showModal()
+    document.documentElement.style.overflow = 'hidden'
+  }
+  const close = () => dialog.current.close()
+  const step = (delta) => setIndex((i) => (i + delta + photos.length) % photos.length)
+
+  const onKeyDown = (e) => {
+    if (e.key === 'ArrowLeft') step(-1)
+    if (e.key === 'ArrowRight') step(1)
+  }
+  const onTouchEnd = (e) => {
+    const delta = e.changedTouches[0].clientX - touchStart.current
+    if (Math.abs(delta) > SWIPE_PX) step(delta > 0 ? -1 : 1)
+  }
+
+  const control = 'min-h-11 rounded-full border border-ivory px-5'
 
   return (
-    <section id="galeria" className="py-24 md:py-32">
-      <div className="container-site">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">{gallery.eyebrow}</p>
-          <h2 className="mt-4 font-display text-4xl md:text-5xl lg:text-6xl">
-            {gallery.title}
-          </h2>
-          <p className="mt-4 text-muted-foreground">{gallery.subtitle}</p>
-        </Reveal>
-
-        <RevealStagger
-          className="mt-16 grid auto-rows-[minmax(220px,auto)] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-[minmax(260px,auto)]"
-          delay={0.05}
-        >
-          {gallery.items.map((item) => (
-            <RevealItem key={item.id} className={item.span}>
-              <button
-                type="button"
-                onClick={() => setActive(item)}
-                className="group relative block h-full min-h-[220px] w-full overflow-hidden text-left"
-              >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  className={`h-full w-full object-cover transition duration-700 group-hover:scale-105 ${item.aspect}`}
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-olive-deep/85 via-olive-deep/10 to-transparent opacity-90 transition duration-500 group-hover:opacity-100" />
-                <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-                  <p className="text-[0.6rem] uppercase tracking-[0.28em] text-gold">
-                    {item.category}
-                  </p>
-                  <h3 className="mt-1 font-display text-2xl text-white md:text-3xl">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-white/70">{item.meta}</p>
-                </div>
-              </button>
-            </RevealItem>
-          ))}
-        </RevealStagger>
+    <section id="galeria" className="flex flex-col gap-7 pb-[clamp(56px,7vw,104px)]">
+      <div className="gutter flex flex-wrap items-end justify-between gap-3">
+        <h2 className="heading">
+          Mirá <em>el lugar</em>.
+        </h2>
+        <p>Deslizá y tocá una foto para ampliarla.</p>
       </div>
 
-      <AnimatePresence>
-        {active && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-olive-deep/92 p-4"
-            onClick={() => setActive(null)}
-            role="dialog"
-            aria-modal="true"
-          >
+      <ul className="gutter flex snap-x snap-mandatory scroll-px-[clamp(16px,4vw,56px)] gap-3.5 overflow-x-auto pb-4">
+        {photos.map((item, i) => (
+          <li key={item.src} className={`w-[80vw] shrink-0 snap-start ${item.width}`}>
             <button
               type="button"
-              className="absolute top-5 right-5 text-white"
-              aria-label="Cerrar"
-              onClick={() => setActive(null)}
+              onClick={() => open(i)}
+              aria-label={`Ampliar: ${item.alt}`}
+              className="group block h-[clamp(360px,40vw,540px)] w-full cursor-zoom-in overflow-hidden rounded-3xl bg-sand"
             >
-              <HiOutlineX size={32} />
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                className="size-full object-cover transition-transform duration-1000 group-hover:scale-105"
+              />
             </button>
-            <motion.img
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              src={active.src}
-              alt={active.alt}
-              className="max-h-[85vh] max-w-full object-contain"
-              onClick={(e) => e.stopPropagation()}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </li>
+        ))}
+      </ul>
+
+      <dialog
+        ref={dialog}
+        aria-label="Foto ampliada"
+        onKeyDown={onKeyDown}
+        onClose={() => (document.documentElement.style.overflow = '')}
+        onTouchStart={(e) => (touchStart.current = e.touches[0].clientX)}
+        onTouchEnd={onTouchEnd}
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-[rgba(24,30,20,0.96)] p-4 text-ivory"
+      >
+        <div className="flex h-full flex-col items-center justify-center gap-4">
+          <img src={photo.src} alt={photo.alt} className="min-h-0 max-h-[78%] max-w-full rounded-2xl object-contain" />
+          <p>
+            {photo.alt} · {index + 1}/{photos.length}
+          </p>
+          <div className="flex gap-3">
+            <button type="button" className={control} onClick={() => step(-1)}>
+              Anterior
+            </button>
+            <button type="button" className={`${control} bg-ivory text-ink`} onClick={close} autoFocus>
+              Cerrar
+            </button>
+            <button type="button" className={control} onClick={() => step(1)}>
+              Siguiente
+            </button>
+          </div>
+        </div>
+      </dialog>
     </section>
   )
 }
