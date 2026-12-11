@@ -23,7 +23,7 @@ export default function Hero() {
             <p className="max-w-[460px] text-lg">{hero.description}</p>
             <div className="flex flex-wrap gap-3">
               <a href="#contacto" className="btn bg-cream text-ink">
-                Consultar disponibilidad
+                Consultar fecha y precio
               </a>
               <a href="#galeria" className="btn border border-[#fdfbf4]">
                 Ver fotos

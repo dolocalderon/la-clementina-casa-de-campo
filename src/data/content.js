@@ -39,7 +39,22 @@ export const hero = {
     'Parque, pileta, parrilla y una casa luminosa en un predio de 12.000 m² para celebrar y encontrarse.',
 }
 
-export const marquee = ['Celebraciones', 'Pileta', 'Asado', 'Familia', 'Amigos', 'Naturaleza', 'Encuentros']
+export const highlights = [
+  { value: '12.000 m²', label: 'de predio' },
+  { value: 'Salón', label: 'con ventanales' },
+  { value: 'Cocina', label: 'integrada' },
+  { value: '1,40 m', label: 'de parrilla' },
+  { value: 'Pileta', label: 'en el parque' },
+  { value: 'Baño', label: 'integrado' },
+]
+
+// Unconfirmed by the owners: ask, never state an answer.
+export const questions = [
+  { title: 'Precio', text: 'Según la fecha y lo que quieras hacer.' },
+  { title: 'Cantidad de personas', text: 'Contanos cuántos son.' },
+  { title: 'Horarios', text: 'Desde cuándo y hasta cuándo.' },
+  { title: 'Qué incluye', text: 'Mobiliario, estacionamiento y si se puede dormir.' },
+]
 
 export const about = {
   image: panoramica,

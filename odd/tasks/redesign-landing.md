@@ -19,6 +19,7 @@ Delivery: ask-on-risk; forecast about 900 authored lines. Tests: `node --test` f
 - L2 2026-12-10: user approved the design ("Me cierra") and asked "Sí, implementalo". The original SPEC is L1 below.
 - L3 2026-12-10: nine source files were already 0 bytes and uncommitted before this work; they are rebuilt here.
 - L4 2026-12-10: verified: node --test 2/2 (RED first for T1), lint and build clean, browser at 1440x900 and 375x812 (gallery, menu, form links, no horizontal scroll, no console errors).
+- L5 2026-12-10: user asked for one last merged version, based mostly on the current code, plus the decision-oriented canvas: facts strip (replaces marquee), "Antes de reservar" questions, and a short form ("el formulario es mucho"). Supersedes the five-field list in S4.
 - L1 original request, verbatim:
 
 ~~~text
